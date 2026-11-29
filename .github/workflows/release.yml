@@ -15,6 +15,9 @@ jobs:
           - os: macos-latest
             platform-name: macos
             arch: arm64
+          - os: macos-15-intel
+            platform-name: macos
+            arch: x64
           - os: ubuntu-latest
             platform-name: linux
             arch: x64
@@ -47,7 +50,7 @@ jobs:
           CXX: zig c++
         with:
           generator: Ninja
-          args: -DCMAKE_BUILD_TYPE=Release
+          args: -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=-mcpu=baseline -DCMAKE_CXX_FLAGS=-mcpu=baseline
       - name: Install Distributables
         run: cmake --install build --prefix dist --component core
       - name: Upload Artifact
@@ -68,6 +71,7 @@ jobs:
         run: |
           zip -r bromine-sim-windows-x64.zip bromine-sim-windows-x64
           tar -czf bromine-sim-macos-arm64.tar.gz bromine-sim-macos-arm64
+          tar -czf bromine-sim-macos-x64.tar.gz bromine-sim-macos-x64
           tar -czf bromine-sim-linux-x64.tar.gz bromine-sim-linux-x64
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
