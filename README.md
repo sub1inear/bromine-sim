@@ -22,7 +22,7 @@ Bromine Sim is a Vex V5 Robot Simulator.
 
 ## Usage
 
-1. Install the [Bromine Sim](https://marketplace.visualstudio.com/items?itemName=sublinear.bromine-sim) extension.
+1. Install the [Bromine](https://marketplace.visualstudio.com/items?itemName=sublinear.bromine) extension.
 2. Open up a PROS project.
 3. Create a `robot.json` with the Fusion exporter or by hand.
    1. Open Fusion.
@@ -32,8 +32,8 @@ Bromine Sim is a Vex V5 Robot Simulator.
    5. Click `Run` on the script.
    6. Input the configuration details.
    7. Run. It may take some time to finish.
-4. Click `Run Sim` on the top right to run your code with the simulator.
-5. Click `Debug Sim` on the top right to debug your with the simulator.
+4. Click Run Sim (the monitor with a play arrow, top right of the editor) to run your code in the simulator.
+5. Click Debug Sim (the bug with a play arrow, next to it) to debug your code in the simulator.
 
 [`scripts/bromine-sim-fusion-export`]: ./scripts/bromine-sim-fusion-export
 
