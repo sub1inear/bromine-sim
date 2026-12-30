@@ -2,7 +2,7 @@
 #include "object.hpp"
 #include "units.hpp"
 
-namespace bromine
+namespace bromine::sim
 {
 class Pin : public Object
 {
@@ -45,4 +45,4 @@ public:
     void draw(Renderer &renderer) const override final;
 };
 
-} // namespace bromine
+} // namespace bromine::sim

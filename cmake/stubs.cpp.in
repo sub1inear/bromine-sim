@@ -6,7 +6,7 @@
 
 #include "system/build_info.h"
 
-namespace bromine
+namespace bromine::sim
 {
 
 const std::filesystem::path &getProjectPath()

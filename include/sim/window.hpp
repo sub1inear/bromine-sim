@@ -2,7 +2,7 @@
 #include <chrono>
 #include <raylib.h>
 
-namespace bromine
+namespace bromine::sim
 {
 class Window
 {
@@ -18,4 +18,4 @@ private:
     std::chrono::steady_clock::duration framePeriod;
     std::chrono::steady_clock::time_point frameDeadline;
 };
-} // namespace bromine
+} // namespace bromine::sim

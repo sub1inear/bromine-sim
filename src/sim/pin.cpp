@@ -4,7 +4,7 @@
 #include "renderer.hpp"
 #include "utils.hpp"
 
-namespace bromine
+namespace bromine::sim
 {
 HorizontalPin::HorizontalPin(b2WorldId worldId, InputDist x, InputDist y,
                              InputAngle angle, Type type)
@@ -51,4 +51,4 @@ void VerticalPin::draw(Renderer &renderer) const
 {
     renderer.drawVerticalPin(*this);
 }
-} // namespace bromine
+} // namespace bromine::sim

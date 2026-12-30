@@ -3,7 +3,7 @@
 #include "field.hpp"
 #include <raylib.h>
 
-namespace bromine
+namespace bromine::sim
 {
 constexpr float maxDt = 0.25;
 constexpr uint32_t maxStepsPerFrame = 9;
@@ -69,4 +69,4 @@ Sim &Sim::getInstance()
     static Sim sim;
     return sim;
 }
-} // namespace bromine
+} // namespace bromine::sim

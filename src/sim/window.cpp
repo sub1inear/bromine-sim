@@ -3,7 +3,7 @@
 #include <raylib.h>
 #include <thread>
 
-namespace bromine
+namespace bromine::sim
 {
 Window::Window()
 {
@@ -49,4 +49,4 @@ void Window::waitForNextFrame()
     }
     std::this_thread::sleep_until(frameDeadline);
 }
-} // namespace bromine
+} // namespace bromine::sim

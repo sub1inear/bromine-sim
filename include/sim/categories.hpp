@@ -1,6 +1,6 @@
 #pragma once
 
-namespace bromine
+namespace bromine::sim
 {
 
 enum class Categories : uint64_t
@@ -25,4 +25,4 @@ constexpr Categories operator&(Categories lhs, Categories rhs)
     return static_cast<Categories>(static_cast<T>(lhs) & static_cast<T>(rhs));
 }
 
-} // namespace bromine
+} // namespace bromine::sim

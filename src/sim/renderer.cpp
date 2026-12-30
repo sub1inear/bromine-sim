@@ -18,7 +18,7 @@
 #include <raymath.h>
 #include <rlgl.h>
 
-namespace bromine
+namespace bromine::sim
 {
 
 constexpr Color fieldRed = {209, 46, 81, 255};
@@ -404,4 +404,4 @@ void Renderer::drawRotation(const Rotation &rotation)
 
 void Renderer::drawDevice(const Device &device) { device.draw(*this); }
 
-} // namespace bromine
+} // namespace bromine::sim

@@ -14,12 +14,12 @@
 #include <print>
 #include <raylib.h>
 
-namespace bromine
+namespace bromine::sim
 {
 
 Robot::Robot(b2WorldId worldId) : wheelCount(0)
 {
-    std::filesystem::path path = bromine::getProjectPath() / "robot.json";
+    std::filesystem::path path = bromine::sim::getProjectPath() / "robot.json";
 
     std::ifstream file(path.string());
     json j;
@@ -127,4 +127,4 @@ void Robot::postUpdate()
     }
 }
 
-} // namespace bromine
+} // namespace bromine::sim

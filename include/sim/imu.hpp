@@ -2,7 +2,7 @@
 #include "device.hpp"
 #include <atomic>
 
-namespace bromine
+namespace bromine::sim
 {
 class Imu : public Device
 {
@@ -29,4 +29,4 @@ private:
     // In radians, CCW, wrapped.
     float previousHeading;
 };
-} // namespace bromine
+} // namespace bromine::sim

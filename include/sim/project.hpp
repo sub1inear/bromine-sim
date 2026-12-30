@@ -1,7 +1,7 @@
 #pragma once
 #include <filesystem>
 
-namespace bromine
+namespace bromine::sim
 {
 
 const std::filesystem::path &getProjectPath();

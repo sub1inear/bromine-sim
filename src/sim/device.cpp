@@ -2,7 +2,7 @@
 #include "robot.hpp"
 #include <cmath>
 
-namespace bromine
+namespace bromine::sim
 {
 Device::Device(const json &j, Robot &robot) : robot(robot)
 {
@@ -19,4 +19,4 @@ PhysicsRect Device::getWorldRect() const
             rect.width, rect.height};
 }
 
-} // namespace bromine
+} // namespace bromine::sim

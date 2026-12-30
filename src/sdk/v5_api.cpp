@@ -26,7 +26,7 @@
 
 struct _V5_Device
 {
-    bromine::Device *ptr;
+    bromine::sim::Device *ptr;
     V5_DeviceType type;
 };
 
@@ -176,18 +176,18 @@ uint32_t vexDeviceButtonStateGet(void) { return 0; }
 
 // Controller
 
-static bool checkKey(bromine::Input::Controller &controller,
-                     bromine::Input::Keys key)
+static bool checkKey(bromine::sim::Input::Controller &controller,
+                     bromine::sim::Input::Keys key)
 {
-    return (controller.keys & key) != bromine::Input::Keys::None;
+    return (controller.keys & key) != bromine::sim::Input::Keys::None;
 }
 
 int32_t vexControllerGet(V5_ControllerId id, V5_ControllerIndex index)
 {
 
-    bromine::Sim &sim = bromine::Sim::getInstance();
-    bromine::Input &input = sim.input;
-    bromine::Input::Controller &controller = input.controllers[id];
+    bromine::sim::Sim &sim = bromine::sim::Sim::getInstance();
+    bromine::sim::Input &input = sim.input;
+    bromine::sim::Input::Controller &controller = input.controllers[id];
 
     if (!controller.connected)
     {
@@ -205,31 +205,31 @@ int32_t vexControllerGet(V5_ControllerId id, V5_ControllerIndex index)
     case AnaRightY:
         return controller.rightAxisY;
     case ButtonX:
-        return checkKey(controller, bromine::Input::Keys::X);
+        return checkKey(controller, bromine::sim::Input::Keys::X);
     case ButtonB:
-        return checkKey(controller, bromine::Input::Keys::B);
+        return checkKey(controller, bromine::sim::Input::Keys::B);
     case ButtonY:
-        return checkKey(controller, bromine::Input::Keys::Y);
+        return checkKey(controller, bromine::sim::Input::Keys::Y);
     case ButtonA:
-        return checkKey(controller, bromine::Input::Keys::A);
+        return checkKey(controller, bromine::sim::Input::Keys::A);
     case ButtonL1:
-        return checkKey(controller, bromine::Input::Keys::L1);
+        return checkKey(controller, bromine::sim::Input::Keys::L1);
     case ButtonR1:
-        return checkKey(controller, bromine::Input::Keys::R1);
+        return checkKey(controller, bromine::sim::Input::Keys::R1);
     case ButtonL2:
-        return checkKey(controller, bromine::Input::Keys::L2);
+        return checkKey(controller, bromine::sim::Input::Keys::L2);
     case ButtonR2:
-        return checkKey(controller, bromine::Input::Keys::R2);
+        return checkKey(controller, bromine::sim::Input::Keys::R2);
     case ButtonUp:
-        return checkKey(controller, bromine::Input::Keys::Up);
+        return checkKey(controller, bromine::sim::Input::Keys::Up);
     case ButtonDown:
-        return checkKey(controller, bromine::Input::Keys::Down);
+        return checkKey(controller, bromine::sim::Input::Keys::Down);
     case ButtonLeft:
-        return checkKey(controller, bromine::Input::Keys::Left);
+        return checkKey(controller, bromine::sim::Input::Keys::Left);
     case ButtonRight:
-        return checkKey(controller, bromine::Input::Keys::Right);
+        return checkKey(controller, bromine::sim::Input::Keys::Right);
     case ButtonSEL:
-        return checkKey(controller, bromine::Input::Keys::Sel);
+        return checkKey(controller, bromine::sim::Input::Keys::Sel);
     case BatteryCapacity:
         return 100;
     case BatteryLevel:
@@ -319,7 +319,7 @@ void vexDeviceMotorVelocityUpdate(V5_DeviceT device, int32_t velocity) {}
 
 void vexDeviceMotorVoltageSet(V5_DeviceT device, int32_t value)
 {
-    if (auto motor = dynamic_cast<bromine::Motor *>(device->ptr))
+    if (auto motor = dynamic_cast<bromine::sim::Motor *>(device->ptr))
     {
         motor->sdk.voltage = value;
     }
@@ -358,7 +358,7 @@ int32_t vexDeviceMotorCurrentGet(V5_DeviceT device) { return 0; }
 
 int32_t vexDeviceMotorVoltageGet(V5_DeviceT device)
 {
-    if (auto motor = dynamic_cast<bromine::Motor *>(device->ptr))
+    if (auto motor = dynamic_cast<bromine::sim::Motor *>(device->ptr))
     {
         return motor->sdk.voltage;
     }
@@ -391,7 +391,7 @@ bool vexDeviceMotorReverseFlagGet(V5_DeviceT device) { return false; }
 
 void vexDeviceMotorEncoderUnitsSet(V5_DeviceT device, V5MotorEncoderUnits units)
 {
-    if (auto motor = dynamic_cast<bromine::Motor *>(device->ptr))
+    if (auto motor = dynamic_cast<bromine::sim::Motor *>(device->ptr))
     {
         motor->sdk.encoderUnits = units;
     }
@@ -399,7 +399,7 @@ void vexDeviceMotorEncoderUnitsSet(V5_DeviceT device, V5MotorEncoderUnits units)
 
 V5MotorEncoderUnits vexDeviceMotorEncoderUnitsGet(V5_DeviceT device)
 {
-    if (auto motor = dynamic_cast<bromine::Motor *>(device->ptr))
+    if (auto motor = dynamic_cast<bromine::sim::Motor *>(device->ptr))
     {
         return motor->sdk.encoderUnits;
     }
@@ -415,12 +415,12 @@ V5MotorBrakeMode vexDeviceMotorBrakeModeGet(V5_DeviceT device)
 
 void vexDeviceMotorPositionSet(V5_DeviceT device, double position)
 {
-    if (auto motor = dynamic_cast<bromine::Motor *>(device->ptr))
+    if (auto motor = dynamic_cast<bromine::sim::Motor *>(device->ptr))
     {
         switch (motor->sdk.encoderUnits)
         {
         case kMotorEncoderDegrees:
-            motor->sdk.position = position * bromine::degreesToRotations;
+            motor->sdk.position = position * bromine::sim::degreesToRotations;
             break;
         case kMotorEncoderRotations:
             motor->sdk.position = position;
@@ -434,12 +434,12 @@ void vexDeviceMotorPositionSet(V5_DeviceT device, double position)
 
 double vexDeviceMotorPositionGet(V5_DeviceT device)
 {
-    if (auto motor = dynamic_cast<bromine::Motor *>(device->ptr))
+    if (auto motor = dynamic_cast<bromine::sim::Motor *>(device->ptr))
     {
         switch (motor->sdk.encoderUnits)
         {
         case kMotorEncoderDegrees:
-            return motor->sdk.position * bromine::rotationsToDegrees;
+            return motor->sdk.position * bromine::sim::rotationsToDegrees;
         case kMotorEncoderRotations:
             return motor->sdk.position;
         case kMotorEncoderCounts:
@@ -460,7 +460,7 @@ int32_t vexDeviceMotorPositionRawGet(V5_DeviceT device, uint32_t *timestamp)
 
 void vexDeviceMotorPositionReset(V5_DeviceT device)
 {
-    if (auto motor = dynamic_cast<bromine::Motor *>(device->ptr))
+    if (auto motor = dynamic_cast<bromine::sim::Motor *>(device->ptr))
     {
         motor->sdk.position = 0.0f;
     }
@@ -491,17 +491,17 @@ static std::string_view gearsetToStr(V5MotorGearset gearset)
     case kMotorGearSet_36:
         return "red";
     default:
-        bromine::error("unknown motor gearset `{}`", (int)gearset);
+        bromine::sim::error("unknown motor gearset `{}`", (int)gearset);
     }
 }
 
 void vexDeviceMotorGearingSet(V5_DeviceT device, V5MotorGearset value)
 {
-    if (auto motor = dynamic_cast<bromine::Motor *>(device->ptr))
+    if (auto motor = dynamic_cast<bromine::sim::Motor *>(device->ptr))
     {
         if (value != motor->gearset)
         {
-            bromine::warning(
+            bromine::sim::warning(
                 "motor on port `{}` has gearset `{}` but set to `{}`",
                 motor->port, gearsetToStr(motor->gearset), gearsetToStr(value));
         }
@@ -511,7 +511,7 @@ void vexDeviceMotorGearingSet(V5_DeviceT device, V5MotorGearset value)
 
 V5MotorGearset vexDeviceMotorGearingGet(V5_DeviceT device)
 {
-    if (auto motor = dynamic_cast<bromine::Motor *>(device->ptr))
+    if (auto motor = dynamic_cast<bromine::sim::Motor *>(device->ptr))
     {
         return motor->sdk.gearset;
     }
@@ -680,7 +680,7 @@ double vexDeviceAiVisionTemperatureGet(V5_DeviceT device) { return 0.0; }
 
 void vexDeviceImuReset(V5_DeviceT device)
 {
-    if (auto imu = dynamic_cast<bromine::Imu *>(device->ptr))
+    if (auto imu = dynamic_cast<bromine::sim::Imu *>(device->ptr))
     {
         imu->sdk.heading = 0.0f;
         imu->sdk.rotation = 0.0f;
@@ -689,18 +689,18 @@ void vexDeviceImuReset(V5_DeviceT device)
 
 double vexDeviceImuHeadingGet(V5_DeviceT device)
 {
-    if (auto imu = dynamic_cast<bromine::Imu *>(device->ptr))
+    if (auto imu = dynamic_cast<bromine::sim::Imu *>(device->ptr))
     {
-        return imu->sdk.heading * bromine::radiansToDegrees;
+        return imu->sdk.heading * bromine::sim::radiansToDegrees;
     }
     return 0.0;
 }
 
 double vexDeviceImuDegreesGet(V5_DeviceT device)
 {
-    if (auto imu = dynamic_cast<bromine::Imu *>(device->ptr))
+    if (auto imu = dynamic_cast<bromine::sim::Imu *>(device->ptr))
     {
-        return imu->sdk.rotation * bromine::radiansToDegrees;
+        return imu->sdk.rotation * bromine::sim::radiansToDegrees;
     }
     return 0.0;
 }
@@ -755,19 +755,19 @@ void vexDeviceAbsEncReset(V5_DeviceT device) {}
 
 void vexDeviceAbsEncPositionSet(V5_DeviceT device, int32_t position)
 {
-    if (auto rotation = dynamic_cast<bromine::Rotation *>(device->ptr))
+    if (auto rotation = dynamic_cast<bromine::sim::Rotation *>(device->ptr))
     {
-        rotation->sdk.position =
-            static_cast<float>(position) * bromine::centidegreesToRotations;
+        rotation->sdk.position = static_cast<float>(position) *
+                                 bromine::sim::centidegreesToRotations;
     }
 }
 
 int32_t vexDeviceAbsEncPositionGet(V5_DeviceT device)
 {
-    if (auto rotation = dynamic_cast<bromine::Rotation *>(device->ptr))
+    if (auto rotation = dynamic_cast<bromine::sim::Rotation *>(device->ptr))
     {
         return static_cast<int32_t>(rotation->sdk.position *
-                                    bromine::rotationsToCentidegrees);
+                                    bromine::sim::rotationsToCentidegrees);
     }
     return 0;
 }
@@ -776,10 +776,10 @@ int32_t vexDeviceAbsEncVelocityGet(V5_DeviceT device) { return 0; }
 
 int32_t vexDeviceAbsEncAngleGet(V5_DeviceT device)
 {
-    if (auto rotation = dynamic_cast<bromine::Rotation *>(device->ptr))
+    if (auto rotation = dynamic_cast<bromine::sim::Rotation *>(device->ptr))
     {
         float centidegrees =
-            rotation->sdk.position * bromine::rotationsToCentidegrees;
+            rotation->sdk.position * bromine::sim::rotationsToCentidegrees;
         centidegrees = std::fmod(centidegrees, 36000.0f);
         if (centidegrees < 0.0f)
         {
@@ -796,7 +796,7 @@ bool vexDeviceAbsEncReverseFlagGet(V5_DeviceT device) { return false; }
 
 uint32_t vexDeviceAbsEncStatusGet(V5_DeviceT device)
 {
-    if (auto rotation = dynamic_cast<bromine::Rotation *>(device->ptr))
+    if (auto rotation = dynamic_cast<bromine::sim::Rotation *>(device->ptr))
     {
         return 1;
     }
@@ -886,7 +886,7 @@ uint32_t vexDeviceMagnetStatusGet(V5_DeviceT device) { return 0; }
 
 uint32_t vexDeviceDistanceDistanceGet(V5_DeviceT device)
 {
-    if (auto distance = dynamic_cast<bromine::Distance *>(device->ptr))
+    if (auto distance = dynamic_cast<bromine::sim::Distance *>(device->ptr))
     {
         return distance->sdk.distance;
     }
@@ -1055,8 +1055,8 @@ void vexDisplayScrollRect(int32_t x1, int32_t y1, int32_t x2, int32_t y2,
 void vexDisplayCopyRect(int32_t x1, int32_t y1, int32_t x2, int32_t y2,
                         uint32_t *pSrc, int32_t srcStride)
 {
-    bromine::Sim &sim = bromine::Sim::getInstance();
-    bromine::Screen &screen = sim.screen;
+    bromine::sim::Sim &sim = bromine::sim::Sim::getInstance();
+    bromine::sim::Screen &screen = sim.screen;
 
     x1 = std::max(x1, 0);
     y1 = std::max(y1, 0);
@@ -1293,7 +1293,7 @@ uint32_t vexSystemWatchdogGet(void) { return 0; }
 void vexSystemBoot(void)
 {
     // Convert device vector to LUT.
-    bromine::Sim &sim = bromine::Sim::getInstance();
+    bromine::sim::Sim &sim = bromine::sim::Sim::getInstance();
 
     // First 21 ports can actually be devices, so scan the simulator's
     // device list for their ports. Could be faster but for 32 devices it
@@ -1306,24 +1306,26 @@ void vexSystemBoot(void)
             uint8_t port;
             V5_DeviceType type;
 
-            bromine::Device *ptr = device.get();
+            bromine::sim::Device *ptr = device.get();
 
-            if (auto motor = dynamic_cast<bromine::Motor *>(ptr))
+            if (auto motor = dynamic_cast<bromine::sim::Motor *>(ptr))
             {
                 port = motor->port;
                 type = kDeviceTypeMotorSensor;
             }
-            else if (auto imu = dynamic_cast<bromine::Imu *>(ptr))
+            else if (auto imu = dynamic_cast<bromine::sim::Imu *>(ptr))
             {
                 port = imu->port;
                 type = kDeviceTypeImuSensor;
             }
-            else if (auto distance = dynamic_cast<bromine::Distance *>(ptr))
+            else if (auto distance =
+                         dynamic_cast<bromine::sim::Distance *>(ptr))
             {
                 port = distance->port;
                 type = kDeviceTypeDistanceSensor;
             }
-            else if (auto rotation = dynamic_cast<bromine::Rotation *>(ptr))
+            else if (auto rotation =
+                         dynamic_cast<bromine::sim::Rotation *>(ptr))
             {
                 port = rotation->port;
                 type = kDeviceTypeAbsEncSensor;
@@ -1340,8 +1342,8 @@ void vexSystemBoot(void)
                     // PROS doesn't do anything about duplicate ports, so we
                     // shouldn't either, but it's best to at least warn
                     // about it.
-                    bromine::warning("multiple devices on port {}",
-                                     idxToPort(i));
+                    bromine::sim::warning("multiple devices on port {}",
+                                          idxToPort(i));
                 }
                 else
                 {
@@ -1381,10 +1383,10 @@ void vexTouchUserCallbackSet(void (*callback)(V5_TouchEvent, int32_t, int32_t))
 
 bool vexTouchDataGet(V5_TouchStatus *status)
 {
-    bromine::Sim &sim = bromine::Sim::getInstance();
-    bromine::Input &input = sim.input;
+    bromine::sim::Sim &sim = bromine::sim::Sim::getInstance();
+    bromine::sim::Input &input = sim.input;
 
-    bromine::Input::Touch touch = input.touch;
+    bromine::sim::Input::Touch touch = input.touch;
 
     *status = {.lastEvent = static_cast<V5_TouchEvent>(touch.event),
                .lastXpos = static_cast<int16_t>(touch.x),
@@ -1415,9 +1417,9 @@ bool vexStdlibVersionVerify(void) { return false; }
 
 uint32_t vexCompetitionStatus(void)
 {
-    bromine::Sim &sim = bromine::Sim::getInstance();
-    bromine::State &state = sim.state;
-    bromine::State::Data data = state.data;
+    bromine::sim::Sim &sim = bromine::sim::Sim::getInstance();
+    bromine::sim::State &state = sim.state;
+    bromine::sim::State::Data data = state.data;
 
     constexpr uint32_t opcontrolStatus = V5_COMP_BIT_GAME | V5_COMP_BIT_COMP;
     constexpr uint32_t disabledStatus =
@@ -1427,11 +1429,11 @@ uint32_t vexCompetitionStatus(void)
 
     switch (data.phase)
     {
-    case bromine::State::Phase::Disabled:
+    case bromine::sim::State::Phase::Disabled:
         return disabledStatus;
-    case bromine::State::Phase::Autonomous:
+    case bromine::sim::State::Phase::Autonomous:
         return autonomousStatus;
-    case bromine::State::Phase::Opcontrol:
+    case bromine::sim::State::Phase::Opcontrol:
         return opcontrolStatus;
     }
 }

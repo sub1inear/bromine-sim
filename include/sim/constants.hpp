@@ -2,7 +2,7 @@
 #include "units.hpp"
 #include <numbers>
 
-namespace bromine
+namespace bromine::sim
 {
 
 constexpr float fixedDt = 1.0f / 240.0f;
@@ -45,4 +45,4 @@ constexpr PhysicsDist physicsFieldWallMin =
 constexpr PhysicsDist physicsFieldWallMax =
     inputDistToPhysicsDist(inputFieldWallMax);
 
-} // namespace bromine
+} // namespace bromine::sim

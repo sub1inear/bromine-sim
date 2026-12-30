@@ -4,7 +4,7 @@
 #include "utils.hpp"
 #include <algorithm>
 
-namespace bromine
+namespace bromine::sim
 {
 Wheel::Wheel(const json &j, Robot &robot)
     : Device(j, robot), id(expectJsonKey<uint32_t>(j, "id"))
@@ -89,4 +89,4 @@ void Wheel::postUpdate() {}
 
 void Wheel::draw(Renderer &renderer) const { renderer.drawWheel(*this); }
 
-} // namespace bromine
+} // namespace bromine::sim

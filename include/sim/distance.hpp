@@ -2,7 +2,7 @@
 #include "device.hpp"
 #include <atomic>
 
-namespace bromine
+namespace bromine::sim
 {
 class Robot;
 
@@ -27,4 +27,4 @@ public:
     void draw(Renderer &renderer) const override;
     bool isOutOfRange() const;
 };
-} // namespace bromine
+} // namespace bromine::sim

@@ -3,7 +3,7 @@
 #include <GLFW/glfw3.h>
 #include <raylib.h>
 
-namespace bromine
+namespace bromine::sim
 {
 constexpr int32_t axisMax = 127;
 constexpr int32_t axisMin = -127;
@@ -254,4 +254,4 @@ void Input::updateTouch(GLFWwindow &touchWindow)
     lastTouchState = touchState;
 }
 
-} // namespace bromine
+} // namespace bromine::sim

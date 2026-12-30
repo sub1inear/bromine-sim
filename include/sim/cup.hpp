@@ -4,7 +4,7 @@
 #include "utils.hpp"
 #include <memory>
 
-namespace bromine
+namespace bromine::sim
 {
 class Cup : public Object
 {
@@ -17,4 +17,4 @@ public:
     void postUpdate() override;
     void draw(Renderer &renderer) const override;
 };
-} // namespace bromine
+} // namespace bromine::sim

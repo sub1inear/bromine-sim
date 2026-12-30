@@ -5,7 +5,7 @@
 #include "pin.hpp"
 #include <numbers>
 
-namespace bromine
+namespace bromine::sim
 {
 template <typename T, typename... A>
 static std::vector<std::unique_ptr<T>> makeVector(std::unique_ptr<A>... args)
@@ -127,4 +127,4 @@ void Field::postUpdate()
         object->postUpdate();
     }
 }
-} // namespace bromine
+} // namespace bromine::sim

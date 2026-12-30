@@ -3,7 +3,7 @@
 #include <memory>
 #include <vector>
 
-namespace bromine
+namespace bromine::sim
 {
 class Renderer;
 
@@ -17,4 +17,4 @@ public:
     virtual void postUpdate() = 0;
     virtual void draw(Renderer &renderer) const = 0; // Double-dispatch.
 };
-} // namespace bromine
+} // namespace bromine::sim

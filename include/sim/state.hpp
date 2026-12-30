@@ -1,7 +1,7 @@
 #pragma once
 #include <atomic>
 
-namespace bromine
+namespace bromine::sim
 {
 class State
 {
@@ -35,4 +35,4 @@ public:
     State();
     void update();
 };
-} // namespace bromine
+} // namespace bromine::sim

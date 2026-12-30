@@ -2,7 +2,7 @@
 #include "constants.hpp"
 #include <cassert>
 
-namespace bromine
+namespace bromine::sim
 {
 
 static void setBodyMass(b2BodyId bodyId, InputMass mass)
@@ -194,4 +194,4 @@ InputPoint screenPointToInputPoint(ScreenPoint point)
     };
 }
 
-} // namespace bromine
+} // namespace bromine::sim

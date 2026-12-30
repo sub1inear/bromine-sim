@@ -6,7 +6,7 @@
 #include "state.hpp"
 #include <box2d/box2d.h>
 
-namespace bromine
+namespace bromine::sim
 {
 class Sim
 {
@@ -32,4 +32,4 @@ public:
     static Sim &getInstance();
 };
 
-} // namespace bromine
+} // namespace bromine::sim

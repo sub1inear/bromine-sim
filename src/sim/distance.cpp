@@ -6,7 +6,7 @@
 #include "units.hpp"
 #include <box2d/box2d.h>
 
-namespace bromine
+namespace bromine::sim
 {
 // See https://www.vexrobotics.com/276-4852.html.
 constexpr PhysicsDist maxDistance = 2.0f; // meters
@@ -64,4 +64,4 @@ bool Distance::isOutOfRange() const
 {
     return sdk.distance == outOfRangeDistance;
 }
-} // namespace bromine
+} // namespace bromine::sim

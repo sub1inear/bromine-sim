@@ -3,7 +3,7 @@
 #include "device.hpp"
 #include "units.hpp"
 
-namespace bromine
+namespace bromine::sim
 {
 class Wheel : public Device
 {
@@ -28,4 +28,4 @@ private:
     float linearFriction;
     float lateralFriction;
 };
-} // namespace bromine
+} // namespace bromine::sim

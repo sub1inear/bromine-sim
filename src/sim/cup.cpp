@@ -3,7 +3,7 @@
 #include "renderer.hpp"
 #include "utils.hpp"
 
-namespace bromine
+namespace bromine::sim
 {
 Cup::Cup(b2WorldId worldId, InputDist x, InputDist y, InputAngle angle, bool up,
          std::unique_ptr<Object> next)
@@ -28,4 +28,4 @@ void Cup::postUpdate() {}
 
 void Cup::draw(Renderer &renderer) const { renderer.drawCup(*this); }
 
-} // namespace bromine
+} // namespace bromine::sim

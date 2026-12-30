@@ -3,7 +3,7 @@
 #include <GLFW/glfw3.h>
 #include <external/glad.h>
 
-namespace bromine
+namespace bromine::sim
 {
 Screen::Screen() : window(nullptr), raylibWindow(nullptr), texture(0), fbo(0) {}
 
@@ -90,4 +90,4 @@ void Screen::update()
     }
     glfwMakeContextCurrent(raylibWindow);
 }
-} // namespace bromine
+} // namespace bromine::sim

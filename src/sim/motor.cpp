@@ -7,7 +7,7 @@
 #include <cassert>
 #include <numbers>
 
-namespace bromine
+namespace bromine::sim
 {
 
 constexpr float maxVoltage = 12000;
@@ -217,4 +217,4 @@ void Motor::link()
     }
 }
 
-} // namespace bromine
+} // namespace bromine::sim

@@ -7,7 +7,7 @@
 struct GLFWwindow;
 typedef unsigned int GLuint;
 
-namespace bromine
+namespace bromine::sim
 {
 class Screen
 {
@@ -30,4 +30,4 @@ private:
     GLuint texture;
     void createWindow();
 };
-} // namespace bromine
+} // namespace bromine::sim

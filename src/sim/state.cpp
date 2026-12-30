@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <raylib.h>
 
-namespace bromine
+namespace bromine::sim
 {
 State::State()
     : data({Type::Practice, Phase::Disabled}), timer(0.0f), started(false)
@@ -99,4 +99,4 @@ void State::update()
         }
     }
 }
-} // namespace bromine
+} // namespace bromine::sim

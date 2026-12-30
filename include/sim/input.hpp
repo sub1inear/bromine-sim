@@ -7,7 +7,7 @@
 
 struct GLFWwindow;
 
-namespace bromine
+namespace bromine::sim
 {
 class Input
 {
@@ -96,4 +96,4 @@ private:
     int lastTouchState;
 };
 
-} // namespace bromine
+} // namespace bromine::sim

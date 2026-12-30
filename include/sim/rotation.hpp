@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace bromine
+namespace bromine::sim
 {
 
 class Rotation : public Device
@@ -36,4 +36,4 @@ private:
     Wheel *wheel;
 };
 
-} // namespace bromine
+} // namespace bromine::sim

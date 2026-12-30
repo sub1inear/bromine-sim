@@ -12,7 +12,7 @@
 #define IS_ATTY(fd) 0
 #endif
 
-namespace bromine
+namespace bromine::sim
 {
 
 void errorCore(std::string_view fmt, std::format_args args)
@@ -59,4 +59,4 @@ uint8_t expectJsonPort(const json &j)
     return port;
 }
 
-} // namespace bromine
+} // namespace bromine::sim

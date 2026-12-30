@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace bromine
+namespace bromine::sim
 {
 class Motor : public Device
 {
@@ -56,4 +56,4 @@ public:
 private:
     std::vector<Wheel *> wheels;
 };
-} // namespace bromine
+} // namespace bromine::sim

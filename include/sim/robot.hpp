@@ -5,7 +5,7 @@
 #include <memory>
 #include <vector>
 
-namespace bromine
+namespace bromine::sim
 {
 class Robot
 {
@@ -19,4 +19,4 @@ public:
     void postUpdate();
 };
 
-} // namespace bromine
+} // namespace bromine::sim

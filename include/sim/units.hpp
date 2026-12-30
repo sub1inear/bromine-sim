@@ -30,7 +30,7 @@ When drawing, physics units are converted to screen units.
 #include <utility>
 #include <vector>
 
-namespace bromine
+namespace bromine::sim
 {
 
 using InputDist = float;  // inches
@@ -198,4 +198,4 @@ ScreenRect physicsIdRectToScreenRect(PhysicsIdRect rect);
 InputDist screenDistToInputDist(ScreenDist dist);
 InputPoint screenPointToInputPoint(ScreenPoint point);
 
-} // namespace bromine
+} // namespace bromine::sim

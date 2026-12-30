@@ -3,7 +3,7 @@
 #include <box2d/box2d.h>
 #include <numbers>
 
-namespace bromine
+namespace bromine::sim
 {
 
 Imu::Imu(const json &j, Robot &robot)
@@ -49,4 +49,4 @@ void Imu::postUpdate()
 
 void Imu::draw(Renderer &renderer) const { renderer.drawImu(*this); }
 
-} // namespace bromine
+} // namespace bromine::sim

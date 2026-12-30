@@ -4,7 +4,7 @@
 #include <box2d/box2d.h>
 #include <raylib.h>
 
-namespace bromine
+namespace bromine::sim
 {
 class Sim;
 class Field;
@@ -65,4 +65,4 @@ private:
     b2WorldId worldId;
     bool debug;
 };
-} // namespace bromine
+} // namespace bromine::sim

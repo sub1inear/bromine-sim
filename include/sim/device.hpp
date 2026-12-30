@@ -5,7 +5,7 @@
 #include <box2d/box2d.h>
 #include <cstdint>
 
-namespace bromine
+namespace bromine::sim
 {
 class Robot;
 
@@ -22,4 +22,4 @@ public:
     virtual void draw(Renderer &renderer) const = 0; // Double-dispatch.
     virtual ~Device() = default;
 };
-} // namespace bromine
+} // namespace bromine::sim

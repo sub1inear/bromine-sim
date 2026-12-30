@@ -5,7 +5,7 @@
 #include <memory>
 #include <vector>
 
-namespace bromine
+namespace bromine::sim
 {
 
 class Field
@@ -21,4 +21,4 @@ private:
     std::array<PhysicsIdPolygon, 9> goals;
 };
 
-}; // namespace bromine
+}; // namespace bromine::sim

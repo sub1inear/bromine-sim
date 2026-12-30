@@ -5,7 +5,7 @@
 #include "utils.hpp"
 #include <numbers>
 
-namespace bromine
+namespace bromine::sim
 {
 
 Rotation::Rotation(const json &j, Robot &robot)
@@ -73,4 +73,4 @@ void Rotation::link()
         warning("rotation on port `{}` has no connected wheels", port);
     }
 }
-} // namespace bromine
+} // namespace bromine::sim
